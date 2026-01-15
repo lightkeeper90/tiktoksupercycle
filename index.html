@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Supercycle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --tiktok-cyan: #25F4EE;
+            --tiktok-pink: #FE2C55;
+            --dark-bg: #0a0a0a;
+            --glow-cyan: 0 0 30px rgba(37, 244, 238, 0.5), 0 0 60px rgba(37, 244, 238, 0.3);
+            --glow-pink: 0 0 30px rgba(254, 44, 85, 0.5), 0 0 60px rgba(254, 44, 85, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: #fff;
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 10, 10, 0.3) 0%,
+                rgba(10, 10, 10, 0.1) 40%,
+                rgba(10, 10, 10, 0.4) 80%,
+                rgba(10, 10, 10, 0.95) 100%
+            );
+            z-index: 2;
+        }
+
+        /* Title */
+        .title-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.8) translateY(30px);
+        }
+
+        .title-container.revealed {
+            animation: epicTitleReveal 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes epicTitleReveal {
+            0% {
+                opacity: 0;
+                visibility: visible;
+                transform: scale(0.6) translateY(60px);
+                filter: blur(30px) brightness(2);
+            }
+            20% {
+                opacity: 0.3;
+                filter: blur(20px) brightness(1.8);
+            }
+            40% {
+                opacity: 0.6;
+                transform: scale(0.9) translateY(20px);
+                filter: blur(10px) brightness(1.4);
+            }
+            70% {
+                opacity: 0.9;
+                transform: scale(1.02) translateY(-5px);
+                filter: blur(2px) brightness(1.1);
+            }
+            85% {
+                transform: scale(0.98) translateY(2px);
+            }
+            100% {
+                opacity: 1;
+                visibility: visible;
+                transform: scale(1) translateY(0);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        .title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 12vw, 10rem);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            position: relative;
+            text-shadow: 
+                0 1px 0 #ccc,
+                0 2px 0 #c9c9c9,
+                0 3px 0 #bbb,
+                0 4px 0 #b9b9b9,
+                0 5px 0 #aaa,
+                0 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                0 1px 3px rgba(0,0,0,.3),
+                0 3px 5px rgba(0,0,0,.2),
+                0 5px 10px rgba(0,0,0,.25),
+                0 10px 10px rgba(0,0,0,.2),
+                0 20px 20px rgba(0,0,0,.15),
+                0 0 60px rgba(37, 244, 238, 0.5),
+                0 0 100px rgba(254, 44, 85, 0.3);
+            transform-style: preserve-3d;
+            animation: titleFloat 4s ease-in-out infinite;
+        }
+
+        .title-main {
+            display: block;
+            background: linear-gradient(
+                180deg, 
+                #ffffff 0%, 
+                #f0f0f0 25%,
+                var(--tiktok-cyan) 50%, 
+                var(--tiktok-pink) 75%,
+                #ff6b8a 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.8));
+        }
+
+        .title::before {
+            content: 'TikTok Supercycle';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: 100%;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 12vw, 10rem);
+            letter-spacing: 0.1em;
+            color: rgba(0, 0, 0, 0.4);
+            z-index: -2;
+            filter: blur(2px);
+        }
+
+        .title::after {
+            content: 'TikTok Supercycle';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 12vw, 10rem);
+            letter-spacing: 0.1em;
+            background: linear-gradient(180deg, rgba(37, 244, 238, 0.6) 0%, rgba(254, 44, 85, 0.6) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.6;
+            filter: blur(25px);
+            z-index: -1;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotateX(2deg);
+            }
+        }
+
+
+        /* Contract Address Section */
+        .contract-section {
+            position: relative;
+            z-index: 10;
+            margin-top: 3rem;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .contract-section.revealed {
+            animation: cinematicReveal 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cinematicReveal {
+            0% {
+                opacity: 0;
+                visibility: visible;
+                transform: translateY(50px) scale(0.8);
+                filter: blur(20px);
+            }
+            30% {
+                opacity: 0.5;
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .contract-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--tiktok-cyan);
+            margin-bottom: 1rem;
+            text-shadow: var(--glow-cyan);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(37, 244, 238, 0.5), 0 0 40px rgba(37, 244, 238, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(37, 244, 238, 0.8), 0 0 60px rgba(37, 244, 238, 0.5), 0 0 90px rgba(37, 244, 238, 0.3);
+            }
+        }
+
+        .contract-address {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(37, 244, 238, 0.3);
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(0.7rem, 2vw, 1.1rem);
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .contract-address::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 244, 238, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .contract-address:hover {
+            border-color: var(--tiktok-cyan);
+            box-shadow: var(--glow-cyan), inset 0 0 30px rgba(37, 244, 238, 0.1);
+            transform: scale(1.02);
+        }
+
+        .contract-address:hover::before {
+            left: 100%;
+        }
+
+        .copy-hint {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.1em;
+        }
+
+        /* Social Links */
+        .social-links {
+            position: relative;
+            z-index: 10;
+            margin-top: 2.5rem;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .social-links.revealed {
+            animation: cinematicReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+        }
+
+        .x-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            padding: 0;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .x-link svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .x-link:hover {
+            border-color: #fff;
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.3),
+                0 0 60px rgba(37, 244, 238, 0.2),
+                0 0 90px rgba(254, 44, 85, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 3s forwards;
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+        }
+
+        .scroll-arrow::before {
+            content: '';
+            width: 4px;
+            height: 10px;
+            background: var(--tiktok-cyan);
+            border-radius: 2px;
+            animation: scrollBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(15px);
+                opacity: 0.3;
+            }
+        }
+
+        /* Tweet Section */
+        .tweet-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #0f0f12 50%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tweet-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(37, 244, 238, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(254, 44, 85, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            letter-spacing: 0.1em;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+
+        /* Tweet Card */
+        .tweet-card-container {
+            perspective: 1000px;
+            opacity: 0;
+            transform: translateY(100px) scale(0.8);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+
+        .tweet-card-container.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .tweet-card {
+            position: relative;
+            max-width: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(20, 20, 25, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .tweet-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg 60deg,
+                rgba(37, 244, 238, 0.3) 60deg 120deg,
+                transparent 120deg 180deg,
+                rgba(254, 44, 85, 0.3) 180deg 240deg,
+                transparent 240deg 360deg
+            );
+            animation: borderRotate 6s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .tweet-card:hover::before {
+            opacity: 1;
+        }
+
+        .tweet-card::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: rgba(20, 20, 25, 0.95);
+            border-radius: 18px;
+            z-index: 0;
+        }
+
+        @keyframes borderRotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .tweet-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(37, 244, 238, 0.2),
+                0 0 80px rgba(254, 44, 85, 0.1);
+        }
+
+        .tweet-card-inner {
+            position: relative;
+            z-index: 1;
+            padding: 1.5rem;
+        }
+
+        .tweet-image {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .tweet-card:hover .tweet-image {
+            transform: scale(1.02);
+        }
+
+        .tweet-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 2;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--tiktok-cyan), var(--tiktok-pink));
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #000;
+            text-transform: uppercase;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(37, 244, 238, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(254, 44, 85, 0.7), 0 0 50px rgba(37, 244, 238, 0.5);
+            }
+        }
+
+        .tweet-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .tweet-card:hover .tweet-cta {
+            color: var(--tiktok-cyan);
+            background: rgba(37, 244, 238, 0.1);
+        }
+
+        .tweet-cta svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Scanlines */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.03) 0px,
+                rgba(0, 0, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            opacity: 0.5;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .contract-address {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.65rem;
+                word-break: break-all;
+                max-width: 90vw;
+            }
+
+            .tweet-card-inner {
+                padding: 1rem;
+            }
+
+            .x-link {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Trending Now Section */
+        .trending-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #0a0a0f 50%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trending-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 50% 0%, rgba(37, 244, 238, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(254, 44, 85, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .trending-header-wrap {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(254, 44, 85, 0.15);
+            border: 1px solid rgba(254, 44, 85, 0.3);
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--tiktok-pink);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--tiktok-pink);
+            border-radius: 50%;
+            animation: livePulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(254, 44, 85, 0.7);
+            }
+            50% {
+                opacity: 0.5;
+                box-shadow: 0 0 0 8px rgba(254, 44, 85, 0);
+            }
+        }
+
+        .trending-tagline {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .trending-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.75rem;
+            background: rgba(15, 15, 20, 0.9);
+            border: 1px solid rgba(37, 244, 238, 0.2);
+            border-radius: 20px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-glow-border {
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--tiktok-cyan), var(--tiktok-pink), var(--tiktok-cyan));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(8px);
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                opacity: 0.3;
+                filter: blur(8px);
+            }
+            50% {
+                opacity: 0.6;
+                filter: blur(12px);
+            }
+        }
+
+        .trending-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--tiktok-cyan);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(37, 244, 238, 0.2),
+                0 0 100px rgba(254, 44, 85, 0.15);
+        }
+
+        .trending-card:hover .card-glow-border {
+            opacity: 0.8;
+            filter: blur(15px);
+        }
+
+        .trending-rank {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--tiktok-cyan), var(--tiktok-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: #000;
+            box-shadow: 0 4px 15px rgba(37, 244, 238, 0.4);
+        }
+
+        .trending-icon {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            border: 2px solid rgba(37, 244, 238, 0.3);
+            border-radius: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trending-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--tiktok-cyan);
+        }
+
+        .trending-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trending-name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .trending-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .trending-hot {
+            padding: 0.25rem 0.6rem;
+            background: rgba(254, 44, 85, 0.2);
+            border: 1px solid rgba(254, 44, 85, 0.4);
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--tiktok-pink);
+            animation: hotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes hotPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .trending-rising {
+            padding: 0.25rem 0.6rem;
+            background: rgba(37, 244, 238, 0.2);
+            border: 1px solid rgba(37, 244, 238, 0.4);
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--tiktok-cyan);
+            animation: hotPulse 2s ease-in-out infinite;
+        }
+
+        .trending-new {
+            padding: 0.25rem 0.6rem;
+            background: rgba(255, 200, 50, 0.2);
+            border: 1px solid rgba(255, 200, 50, 0.4);
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #ffc832;
+            animation: hotPulse 2s ease-in-out infinite;
+        }
+
+        .trending-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .trending-metrics {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--tiktok-cyan);
+        }
+
+        .metric-label {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .trending-arrow {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(37, 244, 238, 0.1);
+            border: 1px solid rgba(37, 244, 238, 0.3);
+            border-radius: 50%;
+            color: var(--tiktok-cyan);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trending-arrow svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .trending-card:hover .trending-arrow {
+            background: var(--tiktok-cyan);
+            color: #000;
+            transform: rotate(45deg) scale(1.1);
+            box-shadow: 0 0 20px rgba(37, 244, 238, 0.5);
+        }
+
+        /* Radar Decoration */
+        .radar-decoration {
+            position: absolute;
+            bottom: -150px;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .radar-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid var(--tiktok-cyan);
+            border-radius: 50%;
+        }
+
+        .radar-ring:nth-child(1) {
+            width: 100px;
+            height: 100px;
+        }
+
+        .radar-ring:nth-child(2) {
+            width: 200px;
+            height: 200px;
+        }
+
+        .radar-ring:nth-child(3) {
+            width: 300px;
+            height: 300px;
+        }
+
+        .radar-sweep {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--tiktok-cyan), transparent);
+            transform-origin: left center;
+            animation: radarSweep 4s linear infinite;
+        }
+
+        @keyframes radarSweep {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .trending-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trending-card {
+                padding: 1.5rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .trending-rank {
+                top: -8px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .trending-name-row {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .trending-metrics {
+                justify-content: center;
+            }
+
+            .trending-arrow {
+                margin-top: 1rem;
+            }
+
+            .radar-decoration {
+                display: none;
+            }
+        }
+
+        /* Early Callers Section */
+        .early-section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #08080a 50%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .early-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 30%, rgba(254, 44, 85, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(37, 244, 238, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .tweets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .tweet-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(20, 20, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: translateY(60px) scale(0.9);
+            text-decoration: none;
+            display: block;
+        }
+
+        .tweet-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .tweet-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(37, 244, 238, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(37, 244, 238, 0.15),
+                0 0 60px rgba(254, 44, 85, 0.1);
+        }
+
+        .tweet-img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .tweet-item:hover .tweet-img {
+            transform: scale(1.03);
+        }
+
+        .tweet-glow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(37, 244, 238, 0.1) 0%,
+                transparent 50%,
+                rgba(254, 44, 85, 0.1) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .tweet-item:hover .tweet-glow {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .tweets-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .early-section {
+                padding: 4rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="scanlines"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="video-container">
+            <video id="heroVideo" muted playsinline autoplay webkit-playsinline preload="auto">
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <div class="title-container">
+            <h1 class="title"><span class="title-main">TikTok Supercycle</span></h1>
+        </div>
+
+        <div class="contract-section" id="contractSection">
+            <span class="contract-label">Contract Address</span>
+            <a href="#" class="contract-address" id="contractAddress" onclick="copyContract(event)">
+                XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+            </a>
+            <span class="copy-hint">Click to copy</span>
+        </div>
+
+        <div class="social-links" id="socialLinks">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="x-link">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Tweet Section -->
+    <section class="tweet-section" id="tweetSection">
+        <div class="section-header" id="sectionHeader">
+            <h2 class="section-title">The Signal</h2>
+            <p class="section-subtitle">From the source</p>
+        </div>
+
+        <div class="tweet-card-container" id="tweetCard">
+            <a href="https://x.com/a1lon9/status/2011512620592087342" target="_blank" rel="noopener noreferrer" class="tweet-card">
+                <div class="tweet-badge">Alpha</div>
+                <div class="tweet-card-inner">
+                    <img src="alon.png" alt="Tweet from @a1lon9" class="tweet-image">
+                    <div class="tweet-cta">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        View on X
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Trending Now Section -->
+    <section class="trending-section" id="trendingSection">
+        <div class="trending-header-wrap">
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span>LIVE TRENDS</span>
+            </div>
+            <div class="section-header" id="trendingHeader">
+                <h2 class="section-title">Trend Radar</h2>
+                <p class="section-subtitle">Real-time TikTok Intelligence</p>
+            </div>
+            <p class="trending-tagline">Tracking viral movements before they hit mainstream</p>
+        </div>
+
+        <div class="trending-grid">
+            <a href="https://www.tiktok.com/tag/flowstate" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#1</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#FlowState</h3>
+                        <span class="trending-hot">🔥 HOT</span>
+                    </div>
+                    <p class="trending-desc">Peak focus & productivity aesthetic. Locked in, no distractions, pure execution mode.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">207K</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+84%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">HIGH</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/2016" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#2</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#2016</h3>
+                        <span class="trending-hot">🔥 HOT</span>
+                    </div>
+                    <p class="trending-desc">Nostalgia wave hitting hard. Throwback era edits, old internet vibes, simpler times.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">1.2M</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+156%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">HIGH</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/gloving" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#3</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#Gloving</h3>
+                        <span class="trending-rising">📈 RISING</span>
+                    </div>
+                    <p class="trending-desc">LED glove light shows making a comeback. Rave culture meets Gen Z. Hypnotic hand dances.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">89K</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+210%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">MED</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/newseason" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#4</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#NewSeason</h3>
+                        <span class="trending-rising">📈 RISING</span>
+                    </div>
+                    <p class="trending-desc">Fresh start energy. New chapter, new era, glow up szn. Transformation content popping off.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">340K</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+92%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">HIGH</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/mizukiakiyama" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#5</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#MizukiAkiyama</h3>
+                        <span class="trending-new">⚡ NEW</span>
+                    </div>
+                    <p class="trending-desc">Project Sekai character going viral. Anime edits, cosplays, vocaloid culture crossover.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">156K</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+178%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">HIGH</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/golivegrowfast" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#6</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#GoLiveGrowFast</h3>
+                        <span class="trending-rising">📈 RISING</span>
+                    </div>
+                    <p class="trending-desc">Creator grindset movement. Going live daily, building audience, chasing the algorithm.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">78K</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+245%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">MED</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/homecoming" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#7</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#Homecoming</h3>
+                        <span class="trending-hot">🔥 HOT</span>
+                    </div>
+                    <p class="trending-desc">High school dance szn. GRWM, outfit checks, proposals, and after-party content.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">2.4M</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+312%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">MED</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.tiktok.com/tag/sabrinacarpenter" target="_blank" rel="noopener noreferrer" class="trending-card">
+                <div class="card-glow-border"></div>
+                <div class="trending-rank">#8</div>
+                <div class="trending-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="trending-content">
+                    <div class="trending-name-row">
+                        <h3 class="trending-name">#SabrinaCarpenter</h3>
+                        <span class="trending-hot">🔥 HOT</span>
+                    </div>
+                    <p class="trending-desc">Pop princess era. Espresso, Please Please Please - her sounds dominating every FYP.</p>
+                    <div class="trending-metrics">
+                        <div class="metric">
+                            <span class="metric-value">5.2M</span>
+                            <span class="metric-label">Posts</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+67%</span>
+                            <span class="metric-label">7d Growth</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">HIGH</span>
+                            <span class="metric-label">Meme Potential</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trending-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </div>
+            </a>
+        </div>
+
+        <div class="radar-decoration">
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-sweep"></div>
+        </div>
+    </section>
+
+    <!-- Early Callers Section -->
+    <section class="early-section" id="earlySection">
+        <div class="section-header" id="earlyHeader">
+            <h2 class="section-title">They Were Early</h2>
+            <p class="section-subtitle">Never Wrong</p>
+        </div>
+
+        <div class="tweets-grid" id="tweetsGrid">
+            <a href="https://x.com/TylerDurden" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="0">
+                <img src="tyler.png" alt="Tyler tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/MustStopMurad" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="1">
+                <img src="murad.png" alt="Murad tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/dunks077" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="2">
+                <img src="dunks.png" alt="Dunks tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/_Shadow36" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="3">
+                <img src="shadow.png" alt="Shadow tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/Tekeee" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="4">
+                <img src="tekee.png" alt="Tekee tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/SolJakey" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="5">
+                <img src="jakey.png" alt="Jakey tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/Bancrypto__" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="6">
+                <img src="ban.png" alt="Ban tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/cryptolyxe" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="7">
+                <img src="lyuxe.png" alt="Lyxe tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/HXMA_ZZ" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="8">
+                <img src="hama.png" alt="Hama tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/anze___" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="9">
+                <img src="nze.png" alt="Anze tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/aaalexhl" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="10">
+                <img src="aaalex.png" alt="Aaalex tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/Pabl0cito" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="11">
+                <img src="pablo.png" alt="Pablo tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/Memethefirst" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="12">
+                <img src="memeth.png" alt="Memmeth tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+            <a href="https://x.com/callmaster3k" target="_blank" rel="noopener noreferrer" class="tweet-item" data-delay="13">
+                <img src="simon.png" alt="Simon tweet" class="tweet-img">
+                <div class="tweet-glow"></div>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#25F4EE', '#FE2C55', '#ffffff'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Video handling
+        const video = document.getElementById('heroVideo');
+        const titleContainer = document.querySelector('.title-container');
+        const contractSection = document.getElementById('contractSection');
+        const socialLinks = document.getElementById('socialLinks');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        let videoEnded = false;
+
+        // Force play on mobile
+        function tryPlayVideo() {
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('Video playing');
+                }).catch(e => {
+                    console.log('Autoplay prevented:', e);
+                    revealContent();
+                });
+            }
+        }
+
+        // Multiple attempts to ensure video plays
+        video.addEventListener('loadedmetadata', tryPlayVideo);
+        video.addEventListener('canplay', tryPlayVideo);
+        
+        // Also try on user interaction (for strict mobile browsers)
+        document.addEventListener('touchstart', function onTouch() {
+            tryPlayVideo();
+            document.removeEventListener('touchstart', onTouch);
+        }, { once: true });
+
+        video.addEventListener('ended', function() {
+            revealContent();
+        });
+
+        // Fallback if video doesn't load or play
+        video.addEventListener('error', function() {
+            console.log('Video error');
+            revealContent();
+        });
+
+        // Fallback timer - if video hasn't started in 3 seconds, reveal content
+        setTimeout(() => {
+            if (!videoEnded && (video.paused || video.readyState < 3)) {
+                console.log('Video not playing, revealing content');
+                revealContent();
+            }
+        }, 3000);
+
+        function revealContent() {
+            if (videoEnded) return;
+            videoEnded = true;
+            
+            // First reveal title with epic animation
+            titleContainer.classList.add('revealed');
+            
+            // Then reveal contract and social after title animation
+            setTimeout(() => {
+                contractSection.classList.add('revealed');
+            }, 1800);
+            
+            setTimeout(() => {
+                socialLinks.classList.add('revealed');
+            }, 2200);
+        }
+
+        // Copy contract address
+        function copyContract(e) {
+            e.preventDefault();
+            const address = document.getElementById('contractAddress').textContent.trim();
+            navigator.clipboard.writeText(address).then(() => {
+                const hint = document.querySelector('.copy-hint');
+                hint.textContent = 'Copied!';
+                hint.style.color = '#25F4EE';
+                setTimeout(() => {
+                    hint.textContent = 'Click to copy';
+                    hint.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // Intersection Observer for tweet section
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        document.querySelectorAll('#sectionHeader, #tweetCard').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Observer for early section header
+        document.querySelectorAll('#earlyHeader').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Staggered reveal for tweet items
+        const tweetObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, delay * 150);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.tweet-item').forEach(el => {
+            tweetObserver.observe(el);
+        });
+
+        // Hide scroll indicator when scrolling
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                scrollIndicator.classList.add('hidden');
+            } else {
+                scrollIndicator.classList.remove('hidden');
+            }
+        });
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
